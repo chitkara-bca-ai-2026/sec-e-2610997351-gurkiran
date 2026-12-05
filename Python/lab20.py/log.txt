@@ -1,37 +1,18 @@
-SAMPLE LOG ENTRIES:
+ 1. Approach:
+- First, I created a file named `daily_log.txt` to store daily records.
+- I made a function to add new entries to the file.
+- I used append mode (`"a"`) so that old records are not deleted when new entries are added.
+- I made another function to display all the saved records.
+- I used read mode (`"r"`) to read the file.
+- I created a menu with three options: Add Log Entry, Display Complete Log and Exit.
+- The menu keeps running until the user selects Exit.
 
-[01] 09:00 AM - System server startup verified.
+ 2. Errors:
+- No errors occurred while running the program.
+- All the entries were saved successfully without deleting the previous records.
 
-[02] 10:30 AM - Morning attendance synchronized.
-
-[03] 02:15 PM - Network security patch applied.
-
-
-SAMPLE OPERATION 1: ADD LOG ENTRY
-
-Input:
-Enter log entry:
-04:00 PM - Daily report completed.
-
-Output:
-[SUCCESS] New entry logged to 'daily_log.txt'.
-
-
-SAMPLE OPERATION 2: DISPLAY COMPLETE LOG
-
-Output:
-
-========== DAILY LOG BOOK ==========
-
-[01] 09:00 AM - System server startup verified.
-[02] 10:30 AM - Morning attendance synchronized.
-[03] 02:15 PM - Network security patch applied.
-04:00 PM - Daily report completed.
-
-Total Logged Entries: 4
-
-====================================
-
-
-
-
+ 3. Output:
+- Successfully added a new entry to `daily_log.txt`.
+- Displayed all the old and new entries from the file.
+- Displayed the total number of entries.
+- The program ended successfully after selecting Exit.

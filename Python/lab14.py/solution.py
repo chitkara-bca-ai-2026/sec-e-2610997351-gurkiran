@@ -1,34 +1,29 @@
-
-# Lab 14 - Library Book Collection
-
-import os
-
-def write_log(message):
-    folder = os.path.dirname(os.path.abspath(__file__))
-    log_path = os.path.join(folder, "log.txt")
-
-    with open(log_path, "a", encoding="utf-8") as file:
-        file.write(message + "\n")
-
-    print("Log saved at:", log_path)
-
+# Library Book & Category Manager
 books = [
     ("Python Crash Course", "Eric Matthes", "2019", "Programming"),
     ("Automate the Boring Stuff", "Al Sweigart", "2020", "Programming"),
     ("Artificial Intelligence: A Modern Approach", "Stuart Russell", "2021", "AI"),
-    ("Clean Code", "Robert C. Martin", "2008", "Software Engineering"),
+    ("Clean Code", "Robert C. Martin", "2008", "Software Engineering")
 ]
 
-library_categories = {category for (_, _, _, category) in books}
+library_categories = set()
 
-student_wishlist = {"AI", "Cloud Computing", "Robotics", "Cybersecurity"}
+for book in books:
+    library_categories.add(book[3])
 
-def write_log(message):
-    with open("log.txt", "a", encoding="utf-8") as file:
-        file.write(message + "\n")
+student_wishlist = {
+    "AI",
+    "Cloud Computing",
+    "Robotics",
+    "Cybersecurity"
+}
 
+while True:
 
-def print_menu():
+    print("\n============================================")
+    print("       LIBRARY BOOK & CATEGORY MANAGER")
+    print("============================================")
+
     print("\nSelect an operation:")
     print("1. View Cataloged Books")
     print("2. Add New Book Record")
@@ -37,130 +32,97 @@ def print_menu():
     print("5. Run Category Gap Analysis")
     print("6. Exit")
 
+    try:
+        choice = int(input("\nEnter your choice (1-6): "))
+        if choice == 1:
 
-def view_books():
-    print("\n--- Current Library Catalog ---")
+            print("\n--- Current Library Catalog (Fixed Records) ---")
 
-    for i, (title, author, year, category) in enumerate(books, start=1):
-        print(f'{i}. "{title}" by {author} ({year}) | Genre: {category}')
+            for i, book in enumerate(books, start=1):
 
-    print(f"Total Books: {len(books)}")
-    write_log("Viewed library catalog")
+                title, author, year, category = book
 
+                print(f'{i}. "{title}" by {author} ({year}) | Genre: {category}')
 
-def add_book():
-    print("\n--- Add New Book Record ---")
+            print("Total Books:", len(books))
 
-    title = input("Enter book title: ").strip()
-    author = input("Enter author name: ").strip()
-    year = input("Enter publication year: ").strip()
-    category = input("Enter category/genre: ").strip()
+        elif choice == 2:
 
-    if not title or not author or not year or not category:
-        print("\n[ERROR] All fields are required.")
-        write_log("Failed to add book: Missing information")
-        return
+            print("\n--- Add New Book Record ---")
 
-    new_book = (title, author, year, category)
-    books.append(new_book)
-    library_categories.add(category)
+            title = input("Enter book title: ")
+            author = input("Enter author name: ")
+            year = input("Enter publication year: ")
+            category = input("Enter category/genre: ")
 
-    print(f'\n[SUCCESS] "{title}" added successfully.')
-    print(f'[INFO] Category "{category}" added to library categories.')
+            new_book = (title, author, year, category)
 
-    write_log(f"Book added: {title} by {author} ({year}) - {category}")
+            books.append(new_book)
 
+            library_categories.add(category)
 
-def view_categories():
-    print("\n--- Unique Library Categories ---")
+            print(f'\n[SUCCESS] "{title}" added as an immutable catalog record.')
+            print(f'[INFO] Category set updated with: "{category}"')
 
-    for category in sorted(library_categories):
-        print("-", category)
+        elif choice == 3:
 
-    print(f"Total Unique Genres: {len(library_categories)}")
-    write_log("Viewed library categories")
+            print("\n--- Unique Categories Available in Library (Set) ---")
 
+            for category in sorted(library_categories):
+                print(" -", category)
 
-def add_to_wishlist():
-    print("\n--- Add Category to Student Wishlist ---")
+            print("Total Unique Genres:", len(library_categories))
 
-    category = input("Enter requested genre: ").strip()
+        elif choice == 4:
 
-    if not category:
-        print("\n[ERROR] Genre cannot be empty.")
-        write_log("Failed to add wishlist category: Empty input")
+            print("\n--- Add to Student Wishlist ---")
 
-    elif category in student_wishlist:
-        print(f'\n[INFO] "{category}" is already in the wishlist.')
-        write_log(f"Wishlist category already exists: {category}")
+            category = input("Enter requested category: ")
 
-    else:
-        student_wishlist.add(category)
-        print(f'\n[SUCCESS] "{category}" added to the wishlist.')
+            student_wishlist.add(category)
 
-        write_log(f"Category added to wishlist: {category}")
+            print(f'[SUCCESS] "{category}" added to student wishlist.')
+
+        elif choice == 5:
+
+            print("\n================ CATEGORY GAP ANALYSIS ================")
+
+            print("Library Holdings (Set):", sorted(library_categories))
+
+            print("Student Wishlist (Set):", sorted(student_wishlist))
+
+            print("-------------------------------------------------------")
 
 
-def gap_analysis():
-    print("\n--- Category Gap Analysis ---")
+            common = library_categories.intersection(student_wishlist)
 
-    available = student_wishlist & library_categories
-    missing = student_wishlist - library_categories
-    unrequested = library_categories - student_wishlist
-    everything = student_wishlist | library_categories
+            print("\n1. Already in Stock (Intersection &):")
+            print(sorted(common))
 
-    print("\nRequested AND available:")
-    print(", ".join(sorted(available)) if available else "None")
+            missing = student_wishlist.difference(library_categories)
 
-    print("\nRequested but NOT in library:")
-    print(", ".join(sorted(missing)) if missing else "None")
+            print("\n2. Purchase Order Needed (Difference -):")
+            print(sorted(missing))
 
-    print("\nIn library but NOT requested:")
-    print(", ".join(sorted(unrequested)) if unrequested else "None")
+    
+            all_categories = library_categories.union(student_wishlist)
 
-    print("\nAll genres overall:")
-    print(", ".join(sorted(everything)))
+            print("\n3. Full Combined Genre Coverage (Union |):")
+            print(sorted(all_categories))
 
-    print(f"Total Unique Genres Overall: {len(everything)}")
-
-    write_log("Category gap analysis performed")
+            print("=======================================================")
 
 
-def main():
-    print("=" * 45)
-    print("      LIBRARY BOOK & CATEGORY MANAGER")
-    print("=" * 45)
+        elif choice == 6:
 
-    write_log("Library program started")
-
-    while True:
-        print_menu()
-        choice = input("\nEnter your choice (1-6): ").strip()
-
-        if choice == "1":
-            view_books()
-
-        elif choice == "2":
-            add_book()
-
-        elif choice == "3":
-            view_categories()
-
-        elif choice == "4":
-            add_to_wishlist()
-
-        elif choice == "5":
-            gap_analysis()
-
-        elif choice == "6":
             print("\nThank you for using the Library Manager. Goodbye!")
-            write_log("Library program closed")
             break
 
+        
         else:
-            print("\n[ERROR] Invalid choice. Please enter 1 to 6.")
-            write_log(f"Invalid menu choice: {choice}")
 
+            print("[ERROR] Invalid choice! Please enter a number between 1 and 6.")
 
-if __name__ == "__main__":
-    main()
+    except ValueError:
+
+        print("[ERROR] Please enter a valid number.")

@@ -1,44 +1,66 @@
-#Lab 17 - Student Records Handling
-students = {
-    "101": {"Name": "Aman", "Marks": [85, 90, 78]},
-    "102": {"Name": "Riya", "Marks": [92, 88, 95]},
-    "103": {"Name": "Karan", "Marks": [74, 80, 82]}
-}
+# Lab 17 - Student Records Handling
 
 def calculate_results(marks):
+
     total = sum(marks)
     average = total / len(marks)
+
     return total, average
 
-def display_student(roll, student):
-    marks = student["Marks"]
 
-    total, average = calculate_results(marks)
+def display_student(roll, student):
+
+    total, average = calculate_results(student["Marks"])
 
     print(
-        f"Roll No: {roll} | Name: {student['Name']:<10} "
-        f"| Marks: {marks} | Total: {total} "
-        f"| Average: {average:.2f}%"
+        f"Roll No: {roll} | "
+        f"Name: {student['Name']} | "
+        f"Marks: {student['Marks']} | "
+        f"Total: {total} | "
+        f"Average: {average:.2f}%"
     )
+
 
 def add_student(records, roll, name, marks):
 
     if roll in records:
-        print("Error: Roll Number already exists.")
+
+        print("[ERROR] Roll Number already exists.")
 
     else:
+
         records[roll] = {
             "Name": name,
             "Marks": marks
         }
 
-        print(f"[SUCCESS] Student '{name}' "
-              f"(Roll No: {roll}) added successfully.")
+        print(
+            f"[SUCCESS] Student '{name}' "
+            f"(Roll No: {roll}) added successfully."
+        )
+
+students = {
+
+    "101": {
+        "Name": "Aman",
+        "Marks": [85, 90, 78]
+    },
+
+    "102": {
+        "Name": "Riya",
+        "Marks": [92, 88, 95]
+    },
+
+    "103": {
+        "Name": "Karan",
+        "Marks": [74, 80, 82]
+    }
+}
 
 while True:
 
     print("\n================================")
-    print("   STUDENT RECORDS MANAGEMENT SYSTEM")
+    print("    STUDENT RECORDS MANAGEMENT SYSTEM")
     print("================================")
 
     print("\nSelect an operation:")
@@ -47,61 +69,77 @@ while True:
     print("3. Search Student")
     print("4. Exit")
 
-    choice = input("\nEnter choice (1-4): ")
+    try:
 
-    if choice == "1":
+        choice = int(input("\nEnter choice (1-4): "))
 
-        print("\n--- All Student Records ---")
+        if choice == 1:
 
-        if len(students) == 0:
-            print("No student records available.")
+            print("\n--- All Student Records ---")
 
-        else:
             for roll, student in students.items():
+
                 display_student(roll, student)
 
             print("Total Students:", len(students))
 
-    elif choice == "2":
+        elif choice == 2:
 
-        print("\n--- Add New Student ---")
+            print("\n--- Add New Student ---")
 
-        roll = input("Enter Roll Number: ")
-        name = input("Enter Student Name: ")
+            roll = input("Enter Roll Number: ")
 
-        try:
-            marks = []
+            if roll in students:
 
-            for i in range(3):
-                mark = int(input(f"Enter marks for Subject {i+1}: "))
-                marks.append(mark)
-
-            if any(mark < 0 or mark > 100 for mark in marks):
-                print("Error: Marks must be between 0 and 100.")
+                print("[ERROR] Roll Number already exists.")
 
             else:
+
+                name = input("Enter Student Name: ")
+
+                marks = []
+
+                print("Enter marks for 3 subjects:")
+
+                for i in range(3):
+
+                    mark = int(input(f"Subject {i+1}: "))
+
+                    marks.append(mark)
+
                 add_student(students, roll, name, marks)
 
-        except ValueError:
-            print("Invalid input! Please enter integer marks.")
+        elif choice == 3:
 
-    elif choice == "3":
+            roll = input("Enter Roll Number to search: ")
 
-        roll = input("Enter Roll Number to search: ")
+            student = students.get(roll)
 
-        student = students.get(roll)
+            if student is not None:
 
-        if student:
-            print("[RECORD FOUND]")
-            display_student(roll, student)
+                print("\n[RECORD FOUND]")
+
+                display_student(roll, student)
+
+            else:
+
+                print(
+                    f"[ERROR] No student found with "
+                    f"Roll Number '{roll}'."
+                )
+
+        elif choice == 4:
+
+            print(
+                "\nThank you for using the Student Records System. Goodbye!"
+            )
+
+            break
 
         else:
-            print(f"[ERROR] No student found with Roll Number '{roll}'.")
 
-    elif choice == "4":
+            print("[ERROR] Invalid choice! Please enter between 1 and 4.")
 
-        print("Thank you for using the Student Records System. Goodbye!")
-        break
+    except ValueError:
 
-    else:
-        print("Invalid choice! Please enter a number from 1 to 4.")
+        print("[ERROR] Please enter a valid number.")

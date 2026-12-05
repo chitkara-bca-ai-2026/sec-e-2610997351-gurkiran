@@ -1,32 +1,18 @@
+**1. Approach:**
+- Created a `factorial(n)` function using recursion to calculate the factorial of a number.
+- Created a `fibonacci(n)` function to generate Fibonacci numbers using recursion.
+- Used base cases to stop recursive function calls.
+- Implemented a `while True` loop to display the menu repeatedly.
+- Used conditional statements to perform the selected operation.
+- Added input validation to ensure factorial input is non-negative.
+- Used `break` to exit the program.
 
-1. FACTORIAL CALCULATION
-Input:
-Enter a non-negative integer: 5
-Output:
-[RESULT] Factorial of 5 (5!) = 120
+**2. Errors:**
+- No errors are shown in the sample execution.
+- Input validation is included to prevent negative numbers in factorial calculations.
 
-2. FIBONACCI SERIES
-Input:
-Enter number of terms to generate: 8
-Output:
-[RESULT] Fibonacci series (8 terms):
-[0, 1, 1, 2, 3, 5, 8, 13]
-
-3. ADDITIONAL FACTORIAL EXAMPLES
-Factorial of 0 = 1
-Factorial of 1 = 1
-Factorial of 4 = 24
-Factorial of 6 = 720
-
-4. ADDITIONAL FIBONACCI EXAMPLES
-Fibonacci (5 terms):
-[0, 1, 1, 2, 3]
-Fibonacci (10 terms):
-[0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
-
-5. INVALID INPUT
-Input:
-Enter a non-negative integer: -5
-
-Output:
-Error: Please enter a non-negative integer.
+**3. Output:**
+- Successfully calculated the factorial of 5 as 120.
+- Generated the Fibonacci series for 8 terms: `[0, 1, 1, 2, 3, 5, 8, 13]`.
+- Displayed the menu again after each operation.
+- Successfully terminated the program with a goodbye message.

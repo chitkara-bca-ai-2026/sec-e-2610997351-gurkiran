@@ -1,4 +1,155 @@
-Student Information System started
-Registered student: SIMRAN, Roll No: 104
-Viewed academic report for Roll No: 104
-Student Information System closed
+# Lab 15 – Student Information Management System
+
+## 1. Approach
+
+1. First, I created a main dictionary named `students` containing three default student records.
+2. I used Roll Numbers as dictionary keys and stored each student's details in an inner dictionary.
+3. Each inner dictionary contains four fields: Name, Branch, Semester and Marks.
+4. I used a `while True` loop to display the menu continuously until the user chooses to exit.
+5. I used `if-elif-else` statements to perform the seven different operations.
+6. For viewing all students, I used `students.items()` to access each student's Roll Number and details.
+7. For searching a student, I used the `get()` method to retrieve the record using the Roll Number.
+8. For registering a new student, I accepted the student's details and three subject marks, then stored them in a new inner dictionary. I also checked whether the Roll Number already existed.
+9. For updating student details, I allowed the user to change either the Branch or Semester of an existing student.
+10. For academic performance, I used `sum()` to calculate total marks and calculated the average by dividing the total by the number of subjects. I used an if-else condition to display PASS or FAIL based on the 40% passing criteria.
+11. For deleting a student, I used `pop(roll, None)` to safely remove the record without causing an error if the Roll Number was missing.
+12. Finally, I used `break` to terminate the program when the user selects option 7.
+
+## 2. Output
+
+### Viewing All Students
+
+Enter your choice (1-7): 1
+
+--- Enrolled Student Records ---
+
+Roll No: 101 | Name: Aman | Branch: BCA AI | Sem: 1 | Marks: [85, 90, 78]
+
+Roll No: 102 | Name: Riya | Branch: BCA AI | Sem: 1 | Marks: [92, 88, 95]
+
+Roll No: 103 | Name: Karan | Branch: BCA AI | Sem: 1 | Marks: [74, 80, 82]
+
+Total Enrolled Students: 3
+
+### Searching Student by Roll Number
+
+Enter your choice (1-7): 2
+
+Enter Roll Number to search: 102
+
+[FOUND] Record for Roll No 102:
+
+Name     : Riya
+
+Branch   : BCA AI
+
+Semester : 1
+
+Marks    : [92, 88, 95]
+
+### Registering New Student
+
+Enter your choice (1-7): 3
+
+--- Register New Student ---
+
+Enter Roll Number: 104
+
+Enter Student Name: Simran
+
+Enter Branch (e.g. BCA AI): BCA AI
+
+Enter Semester: 1
+
+Enter marks obtained in 3 subjects:
+
+Subject 1: 88
+
+Subject 2: 91
+
+Subject 3: 84
+
+[SUCCESS] Student 'Simran' (Roll No: 104) registered successfully.
+
+### Updating Student Details
+
+Enter your choice (1-7): 4
+
+Enter Roll Number to update: 101
+
+Current details for Aman (Roll 101):
+
+1. Branch: BCA AI
+2. Semester: 1
+
+Choose field to update (1 for Branch, 2 for Semester): 2
+
+Enter new semester: 2
+
+[SUCCESS] Semester updated to '2'.
+
+### Viewing Academic Performance
+
+Enter your choice (1-7): 5
+
+Enter Roll Number for Academic Performance: 104
+
+================ ACADEMIC REPORT ================
+
+Student Name : Simran (Roll: 104)
+
+Subject Marks: [88, 91, 84]
+
+Total Marks  : 263 / 300
+
+Average Marks: 87.67%
+
+Final Result : PASS
+
+==================================================
+
+### Deleting Student Record
+
+Enter your choice (1-7): 6
+
+Enter Roll Number to delete: 103
+
+[SUCCESS] Record for 'Karan' (Roll No: 103) deleted successfully.
+
+### Viewing Updated Student Records
+
+Enter your choice (1-7): 1
+
+--- Enrolled Student Records ---
+
+Roll No: 101 | Name: Aman | Branch: BCA AI | Sem: 2 | Marks: [85, 90, 78]
+
+Roll No: 102 | Name: Riya | Branch: BCA AI | Sem: 1 | Marks: [92, 88, 95]
+
+Roll No: 104 | Name: Simran | Branch: BCA AI | Sem: 1 | Marks: [88, 91, 84]
+
+Total Enrolled Students: 3
+
+### Exiting the Program
+
+Enter your choice (1-7): 7
+
+Thank you for using Student Information System.
+
+Goodbye!
+
+## 3. Errors Encountered
+
+1. Initially, I faced confusion while accessing values inside the nested dictionary. I corrected this by using `students[roll]["Name"]` to access a student's name.
+
+2. Initially, I tried searching for a student using direct dictionary indexing. If the Roll Number did not exist, it could generate a KeyError. I corrected this by using the `get()` method.
+
+3. I initially forgot to check whether a Roll Number already existed before registering a new student. I corrected this by using the `in` operator.
+
+4. I faced difficulty updating values inside the inner dictionary. I corrected this by accessing the required field using its key and assigning a new value.
+
+5. Initially, I was confused about calculating the average marks. I corrected this by using `sum()` and dividing the total marks by the number of subjects.
+
+6. I initially used `pop()` without considering what would happen if a Roll Number did not exist. I corrected this by using `pop(roll, None)` to safely delete records.
+
+7. Initially, I forgot to use `break` in the exit option, which caused the menu to appear again. I corrected this by adding `break`.

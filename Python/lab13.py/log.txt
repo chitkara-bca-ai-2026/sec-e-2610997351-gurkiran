@@ -1,3 +1,29 @@
+# Lab 13 – Inventory Control System
+
+# 1. Approach
+
+1. First, I created a list named `inventory` containing four initial products: Notebook, Pen, Eraser and Ruler.
+2. I used a `while True` loop to display the menu continuously.
+3. I used `input()` and `int()` to accept the user's choice.
+4. I used `if-elif-else` statements to perform the five operations.
+5. I used `append()` to add new items to the inventory.
+6. I used the `in` operator to check whether an item exists before removing it using `remove()`.
+7. I used `sort()` to arrange the inventory items alphabetically.
+8. I used `break` to exit the program when the user selects option 5.
+9. I used `try-except` to handle invalid numeric input.
+
+#2. Errors Encountered
+
+1. Initially, I forgot to convert the input into an integer using `int()`. This caused problems while comparing the user's choice with numeric values. I corrected it using `int(input())`.
+
+2. I tried removing an item directly using `remove()`. When the item was not present, Python generated a ValueError. I corrected this by checking the item using the `in` operator before removing it.
+
+3. Initially, I forgot to use `break` in the exit option. Because of this, the menu kept appearing. I corrected it by adding `break`.
+
+4. I mistakenly assigned the result of `sort()` back to the inventory list. I learned that `sort()` modifies the original list and returns None. I corrected it by using `inventory.sort()` directly.
+
+# 3. Output
+
 
 [2026-10-20 17:48:41] Sorted inventory alphabetically
 [2026-10-20 17:50:20] Invalid menu choice: C:\Users\ASUS\AppData\Local\Programs\Python\Python313\python.exe c:/Users/ASUS/Desktop/DESKTOP/sec-e-2610997351-gurkiran/Python/lab13.py/solution.py
@@ -5,3 +31,6 @@
 [2026-10-20 17:50:46] Added item: "Marker"
 [2026-10-20 17:50:52] Sorted inventory alphabetically
 [2026-10-20 17:50:58] Exited inventory control system
+
+Result:Successfully developed a menu-driven Inventory Control System using Python lists, loops, conditional statements and list methods.
+

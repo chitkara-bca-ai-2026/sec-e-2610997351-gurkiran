@@ -1,45 +1,56 @@
-#Lab 16 - Utility Calculator
+# Lab 16 - Utility Calculator
 
+# Function to format numbers
+def format_number(n):
+    if n == int(n):
+        return int(n)
+    else:
+        return n
+
+
+# Addition
 def add(a, b):
     return a + b
 
 
+# Subtraction
 def subtract(a, b):
     return a - b
 
 
+# Multiplication
 def multiply(a, b):
     return a * b
 
 
+# Division
 def divide(a, b):
     if b == 0:
         return None
     return a / b
 
 
+# Modulus
 def modulus(a, b):
     if b == 0:
         return None
     return a % b
 
 
+# Power
 def power(base, exp=2):
     return base ** exp
 
 
-def format_number(n):
-    if isinstance(n, float) and n.is_integer():
-        return int(n)
-    return n
-
-
+# Calculation history
 history = []
 
+
 while True:
-    print("\n======================================")
-    print("   ENTERPRISE MODULAR UTILITY CALCULATOR")
-    print("======================================")
+
+    print("\n========================================")
+    print("       ENTERPRISE MODULAR UTILITY CALCULATOR")
+    print("========================================")
 
     print("\nSelect an operation:")
     print("1. Addition (+)")
@@ -51,77 +62,152 @@ while True:
     print("7. View Calculation History")
     print("8. Exit")
 
-    choice = input("\nEnter your choice (1-8): ")
+    try:
 
-    if choice == "8":
-        print("Calculator closed. Goodbye!")
-        break
+        choice = int(input("\nEnter your choice (1-8): "))
 
-    elif choice == "7":
-        print("\n--- CALCULATION HISTORY ---")
+        # Addition
+        if choice == 1:
 
-        if len(history) == 0:
-            print("No calculations performed yet.")
-        else:
-            for item in history:
-                print(item)
-
-    elif choice in ("1", "2", "3", "4", "5", "6"):
-
-        try:
             a = float(input("Enter first number: "))
+            b = float(input("Enter second number: "))
 
-            if choice == "6":
-                exp = input("Enter exponent (press Enter for default 2): ")
+            result = add(a, b)
 
-                if exp == "":
-                    result = power(a)
-                    expression = f"{format_number(a)} ** 2"
-                else:
-                    exp = float(exp)
-                    result = power(a, exp)
-                    expression = f"{format_number(a)} ** {format_number(exp)}"
+            result = format_number(result)
 
-            else:
-                b = float(input("Enter second number: "))
+            record = f"{format_number(a)} + {format_number(b)} = {result}"
 
-                if choice == "1":
-                    result = add(a, b)
-                    expression = f"{format_number(a)} + {format_number(b)}"
+            history.append(record)
 
-                elif choice == "2":
-                    result = subtract(a, b)
-                    expression = f"{format_number(a)} - {format_number(b)}"
+            print("[RESULT]", record)
 
-                elif choice == "3":
-                    result = multiply(a, b)
-                    expression = f"{format_number(a)} * {format_number(b)}"
+        # Subtraction
+        elif choice == 2:
 
-                elif choice == "4":
-                    result = divide(a, b)
-                    expression = f"{format_number(a)} / {format_number(b)}"
+            a = float(input("Enter first number: "))
+            b = float(input("Enter second number: "))
 
-                elif choice == "5":
-                    result = modulus(a, b)
-                    expression = f"{format_number(a)} % {format_number(b)}"
+            result = subtract(a, b)
+
+            result = format_number(result)
+
+            record = f"{format_number(a)} - {format_number(b)} = {result}"
+
+            history.append(record)
+
+            print("[RESULT]", record)
+
+        # Multiplication
+        elif choice == 3:
+
+            a = float(input("Enter first number: "))
+            b = float(input("Enter second number: "))
+
+            result = multiply(a, b)
+
+            result = format_number(result)
+
+            record = f"{format_number(a)} * {format_number(b)} = {result}"
+
+            history.append(record)
+
+            print("[RESULT]", record)
+
+        # Division
+        elif choice == 4:
+
+            a = float(input("Enter first number: "))
+            b = float(input("Enter second number: "))
+
+            result = divide(a, b)
 
             if result is None:
-                print("Error: Division or modulus by zero is not allowed.")
+
+                print("[ERROR] Division by zero is not allowed.")
 
             else:
+
                 result = format_number(result)
 
-                record = f"{expression} = {result}"
-
-                print("[RESULT]", record)
+                record = f"{format_number(a)} / {format_number(b)} = {result}"
 
                 history.append(record)
 
-        except ValueError:
-            print("Invalid input! Please enter numeric values.")
+                print("[RESULT]", record)
 
-        except OverflowError:
-            print("Error: Result is too large.")
+        # Modulus
+        elif choice == 5:
 
-    else:
-        print("Invalid choice! Please enter a number from 1 to 8.")
+            a = float(input("Enter first number: "))
+            b = float(input("Enter second number: "))
+
+            result = modulus(a, b)
+
+            if result is None:
+
+                print("[ERROR] Modulus by zero is not allowed.")
+
+            else:
+
+                result = format_number(result)
+
+                record = f"{format_number(a)} % {format_number(b)} = {result}"
+
+                history.append(record)
+
+                print("[RESULT]", record)
+
+        # Power
+        elif choice == 6:
+
+            base = float(input("Enter base number: "))
+
+            exp = input("Enter exponent (Press Enter for default 2): ")
+
+            if exp == "":
+                result = power(base)
+                exp = 2
+
+            else:
+                exp = float(exp)
+                result = power(base, exp)
+
+            result = format_number(result)
+
+            record = f"{format_number(base)} ** {format_number(exp)} = {result}"
+
+            history.append(record)
+
+            print("[RESULT]", record)
+
+        # View History
+        elif choice == 7:
+
+            print("\n--- CALCULATION HISTORY ---")
+
+            if len(history) == 0:
+
+                print("No calculations performed yet.")
+
+            else:
+
+                for i, item in enumerate(history, start=1):
+
+                    print(f"{i}. {item}")
+
+        # Exit
+        elif choice == 8:
+
+            print("\nThank you for using Utility Calculator.")
+            print("Goodbye!")
+
+            break
+
+        else:
+
+            print("[ERROR] Invalid choice! Please enter between 1 and 8.")
+
+    except ValueError:
+
+        print("[ERROR] Please enter a valid numeric value.")

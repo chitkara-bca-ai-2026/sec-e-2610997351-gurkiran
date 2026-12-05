@@ -1,6 +1,46 @@
+# Lab 14 – Library Book Collection
+
+# 1. Approach
+
+1. First, I created a list named `books` containing four book records stored as tuples.
+2. Each tuple contains four values: book title, author name, publication year and category. I stored the publication year as a string.
+3. I created a set named `library_categories` to store all unique categories available in the library.
+4. I initialized another set named `student_wishlist` with four requested categories: AI, Cloud Computing, Robotics and Cybersecurity.
+5. I used a `while True` loop to display the menu continuously until the user selects the exit option.
+6. I used `if-elif-else` statements to perform the six different operations.
+7. For viewing books, I used a `for` loop and tuple unpacking to display book details along with the total number of books.
+8. For adding a new book, I accepted its details from the user, created a tuple and added it to the `books` list using `append()`.
+9. I used `add()` to update the library category set whenever a new book was added.
+10. I used `sorted()` to display unique library categories in alphabetical order.
+11. I used `add()` to add a newly requested category to the student wishlist.
+12. For category gap analysis, I used three set operations:
+   -Intersection: To find common categories available in both sets.
+   - Difference: To find categories requested by students but not available in the library.
+   - Union: To combine all categories without duplicates.
+13. Finally, I used `break` to terminate the program when the user selects option 6.
+
+# 2. Output
 Library program started
 Library program closed
 Library program started
 Book added: Python Basics by John Smith (202) - Programming
 Category added to wishlist: Data Science
 Library program closed
+
+
+
+## 3. Errors Encountered
+
+1. Initially, I tried modifying the values of an existing tuple. Python generated a TypeError because tuples are immutable. I corrected this by creating a new tuple whenever a new book was added.
+
+2. I initially faced confusion while unpacking tuples because I was not assigning all four values to the correct variables. I corrected this by using separate variables for title, author, year and category.
+
+3. Initially, I used a list to store categories, which could contain duplicate values. I corrected this by using a set to store only unique categories.
+
+4. I faced difficulty understanding the difference between intersection, difference and union. I practised these operations to understand how they compare and combine two sets.
+
+5. Initially, the categories appeared in an unpredictable order because sets do not guarantee alphabetical ordering. I corrected this by using the `sorted()` function.
+
+6. I initially forgot to use `break` in the exit option, which caused the menu to appear again. I corrected this by adding `break` to terminate the loop.
+
+

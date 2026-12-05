@@ -1,45 +1,105 @@
-STUDENT RECORDS:
-Roll No: 101
-Name: Aman
-Marks: [85, 90, 78]
-Total: 253
-Average: 84.33%
+# Lab 17 – Student Records Handling
 
-Roll No: 102
-Name: Riya
-Marks: [92, 88, 95]
-Total: 275
-Average: 91.67%
+## 1. Approach
 
-Roll No: 103
-Name: Karan
-Marks: [74, 80, 82]
-Total: 236
-Average: 78.67%
+1. First, I created a dictionary named `students` containing three default student records with their Roll Numbers, Names and Marks.
 
-SAMPLE OPERATIONS:
-1. DISPLAY ALL STUDENTS
+2. I used Roll Numbers as dictionary keys and stored student information inside inner dictionaries.
+
+3. I defined a function named `calculate_results(marks)` to calculate the total and average marks of a student using `sum()` and `len()`.
+
+4. I used the `return` statement to return both total and average marks from the function.
+
+5. I defined another function named `display_student(roll, student)` to display student details in a formatted manner. This function calls `calculate_results()` to calculate the total and average.
+
+6. I created a function named `add_student(records, roll, name, marks)` to register new students. It checks whether the Roll Number already exists using the `in` operator. If it exists, an error message is displayed; otherwise, the new student record is added.
+
+7. I used a `while True` loop to display the menu continuously until the user selects the exit option.
+
+8. I used `if-elif-else` statements to implement the four menu operations.
+
+9. For displaying all students, I used `students.items()` to iterate through all student records and called `display_student()` for each student.
+
+10. For adding a new student, I accepted the Roll Number, Name and marks of three subjects. I stored the marks in a list using `.append()` and called the `add_student()` function.
+
+11. For searching a student, I used the `get()` method to retrieve the student record using the Roll Number. If the record exists, I called `display_student()`; otherwise, an error message is displayed.
+
+12. Finally, I used `break` to terminate the program when the user selects option 4 and `try-except` to handle invalid numeric inputs.
+
+## 2. Output
+
+### Display All Students
+
+Enter choice (1-4): 1
+
+--- All Student Records ---
+
+Roll No: 101 | Name: Aman | Marks: [85, 90, 78] | Total: 253 | Average: 84.33%
+
+Roll No: 102 | Name: Riya | Marks: [92, 88, 95] | Total: 275 | Average: 91.67%
+
+Roll No: 103 | Name: Karan | Marks: [74, 80, 82] | Total: 236 | Average: 78.67%
+
 Total Students: 3
 
-2. ADD NEW STUDENT
-Roll Number: 104
-Student Name: Neha
+### Add New Student
+
+Enter choice (1-4): 2
+
+--- Add New Student ---
+
+Enter Roll Number: 104
+
+Enter Student Name: Neha
+
+Enter marks for 3 subjects:
+
 Subject 1: 88
+
 Subject 2: 91
+
 Subject 3: 84
 
-[SUCCESS] Student 'Neha'
-(Roll No: 104) added successfully.
+[SUCCESS] Student 'Neha' (Roll No: 104) added successfully.
 
-3. SEARCH STUDENT
-Enter Roll Number: 104
+### Search Student
+
+Enter choice (1-4): 3
+
+Enter Roll Number to search: 104
+
 [RECORD FOUND]
-Roll No: 104
-Name: Neha
-Marks: [88, 91, 84]
-Total: 263
-Average: 87.67%
 
-4. SEARCH INVALID STUDENT
-Enter Roll Number: 999
+Roll No: 104 | Name: Neha | Marks: [88, 91, 84] | Total: 263 | Average: 87.67%
+
+### Search Invalid Roll Number
+
+Enter choice (1-4): 3
+
+Enter Roll Number to search: 999
+
 [ERROR] No student found with Roll Number '999'.
+
+### Exit
+
+Enter choice (1-4): 4
+
+Thank you for using the Student Records System. Goodbye!
+
+## 3. Errors Encountered
+
+1. Initially, I faced confusion while creating a dictionary inside another dictionary. I corrected this by storing each student's Name and Marks inside an inner dictionary.
+
+2. Initially, I faced difficulty calculating the total and average marks. I corrected this by using `sum()` to calculate total marks and `len()` to count the number of subjects.
+
+3. I initially forgot to return both total and average from the `calculate_results()` function. I corrected this by using `return total, average`.
+
+4. I faced confusion while accessing dictionary values inside a function. I corrected this by using `student["Name"]` and `student["Marks"]`.
+
+5. Initially, I did not check whether a Roll Number already existed before adding a new student. I corrected this by using the `in` operator.
+
+6. I initially faced difficulty searching for a student without generating an error for a missing Roll Number. I corrected this by using the `get()` method.
+
+7. Initially, I was repeating the same code for displaying student details. I corrected this by creating a reusable `display_student()` function.
+
+8. I initially forgot to use `break` in the exit option. I corrected this by adding `break` to terminate the loop.
