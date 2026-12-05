@@ -1,0 +1,20 @@
+ Lab Reflection – Lab 21: Document Statistics Tool
+
+1. Approach: 
+Used file handling to read the `document.txt` file. Created functions to count the total number of lines, words and characters. Used `split()` to count words and `readlines()` to read the file. Also used a menu with a while loop to perform different operations.
+
+2. Errors Faced:
+- Error 1: Wrong word count! The number of words was not coming correctly.  
+  Fix: Used the `split()` function to separate and count the words.
+- Error 2: FileNotFoundError! Python could not find the text file.  
+  Fix: Saved `document.txt` in the same folder as the Python program.
+- Error 3: Difficulty in displaying line numbers.  
+  Fix: Used a loop with `enumerate()` to print line numbers.
+
+3. Output:
+Tested the program successfully. Output printed:
+- Total Lines = 4
+- Total Words = 37
+- Total Characters = 279
+
+The program also displayed the complete document with line numbers.
