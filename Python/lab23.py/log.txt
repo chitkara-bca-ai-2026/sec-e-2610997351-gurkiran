@@ -1,0 +1,26 @@
+# Lab Reflection – Lab 23: File Handling Tool
+
+Used file handling to store student names and marks in `student_marks.txt`. Created a function to add student records using append mode (`'a'`). Used another function to read the records from the file. Used `split()` to separate names and marks and `int()` to convert marks into numbers. Calculated the total marks and class average.
+
+2. Errors Faced:
+- Error 1: FileNotFoundError! Python could not find the file.  
+  Fix: Created `student_marks.txt` in the same folder as the Python program.
+- Error 2:Marks were stored as text, so addition was not working properly.  
+  Fix: Used `int()` to convert marks into numbers.
+- Error 3: Old student records were getting deleted.  
+  Fix: Used append mode (`'a'`) instead of write mode (`'w'`).
+
+3. Output: 
+Tested the program by adding student records.
+
+Output printed:
+- Aman – 85 marks
+- Riya – 92 marks
+- Karan – 78 marks
+- Neha – 88 marks
+
+Total Students = 4  
+Total Marks = 343  
+Class Average = 85.75
+
+The program successfully stored the records and calculated the class average.

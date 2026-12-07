@@ -1,0 +1,31 @@
+1. Approach:
+
+First, I imported the NumPy library. Then I asked the user how many readings they wanted to enter. I used a for loop to take all the readings and stored them in a NumPy array.
+
+After that, I displayed the array details like dimensions, shape, size and data type. I also created an array of zeros using `np.zeros()`.
+
+Finally, I took an adjustment value and a multiplier value from the user. I used NumPy operations to add and multiply these values with all the readings.
+
+2. Errors Faced:
+
+- Error 1: ModuleNotFoundError: NumPy module was not found.
+  - Fix: Installed NumPy using `pip install numpy`.
+
+- Error 2: ValueError: Entered an incorrect value while taking numerical input.
+  - Fix: Entered valid decimal numbers.
+
+- Error 3: NameError: Used an incorrect variable name.
+  - Fix: Checked and corrected the variable names.
+
+3. Output:
+
+I tested the program with 4 readings: 22.5, 24.0, 25.5 and 28.0.
+
+The program displayed the original array and its properties. I entered 2.0 as the adjustment value and 1.5 as the multiplier.
+
+The final results were:
+
+- After adding 2.0: [24.5, 26.0, 27.5, 30.0]
+- After multiplying by 1.5: [33.75, 36.0, 38.25, 42.0]
+
+The program executed successfully.

@@ -1,0 +1,24 @@
+1. Approach:
+
+First, I imported the NumPy library and asked the user how many values they wanted to enter. I used a for loop to take the values and stored them in a NumPy array.
+Then I calculated the sum, mean, minimum and maximum values using NumPy functions. After that, I calculated variance and standard deviation to check how much the values were spread out.
+I used an if-else condition to check whether the variation was low or high. Finally, I used boolean indexing to display all values greater than the mean.
+
+2. Errors Faced:
+
+- Error 1: ModuleNotFoundError: NumPy was not installed.
+  - Fix: Installed NumPy using `pip install numpy`.
+
+- Error 2: ValueError: Entered an incorrect value instead of a number.
+  - Fix: Entered valid numerical values.
+
+- Error 3: NameError: Used an incorrect variable name while calculating results.
+  - Fix: Checked and corrected the variable names.
+
+3. Output:
+
+I tested the program with 5 values: 60, 70, 80, 90 and 100.
+The program displayed the sum as 400, average as 80, minimum as 60 and maximum as 100.
+The variance was 200 and standard deviation was 14.14. So, the program displayed high variation.
+It also displayed the values above the mean as 90 and 100. The total count of above-mean values was 2.
+The program executed successfully.

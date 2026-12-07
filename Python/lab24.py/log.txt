@@ -1,0 +1,22 @@
+1. Approach:
+
+First, I created a CSV file named `students_data.csv` containing student details like roll number, name, subject and marks.
+
+Then, I used the CSV module to read the student records. I created two functions: one to display all students and another to display students who scored more than 50 marks. A while loop was used to show the menu again and again until the user selected Exit.
+
+2. Errors Faced:
+
+- Error 1: FileNotFoundError: The CSV file was not found.
+  - Fix: Created the file with sample student records before reading it.
+
+- Error 2: TypeError: Marks were read as strings from the CSV file.
+  - Fix: Used `int()` to convert marks into integers before comparing them.
+
+-Error 3: IndentationError: The code was not properly aligned.
+  - Fix: Corrected the indentation inside the loops and conditions.
+
+3. Output:
+
+I tested the program by selecting option 1 to display all student records. Then I selected option 2 to display students who scored more than 50 marks.
+
+The program displayed 6 total student records and 4 qualified students. Finally, I selected option 3 and the program ended successfully.

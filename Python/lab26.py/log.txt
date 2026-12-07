@@ -1,0 +1,32 @@
+1. Approach:
+
+First, I imported NumPy and created a 4x4 array using `np.arange()` and `reshape()`.
+
+Then I displayed the array, its shape and dimensions. I used indexing to access the corner pixels and asked the user to enter row and column numbers to get a particular pixel value.
+
+After that, I used slicing to display a complete column. I also extracted a 2x2 region using `.copy()` and increased its brightness by adding a value.
+
+Finally, I used `reshape()`, `.T` and `flatten()` to change the arrangement of the array.
+
+2. Errors Faced:
+
+- Error 1: ValueError:Entered an invalid value while taking row and column input.
+  - Fix: Entered valid integer values.
+
+- Error 2: IndexError: Tried to access an index outside the array.
+  - Fix: Added conditions to check that row and column values are between 0 and 3.
+
+-Error 3: Array Modification: Changes in the cropped region could affect the original array.
+  - Fix: Used `.copy()` to create a separate copy of the cropped region.
+
+3. Output:
+
+I tested the program with a 4x4 array containing values from 10 to 160.
+
+I checked the top-left and bottom-right pixels and entered row 1 and column 2 to access a particular pixel.
+
+Then I extracted column 1 and cropped the top-left 2x2 region. I added 25 to increase its brightness.
+
+Finally, I reshaped the array into 2x8, displayed its transpose and flattened it into a 1D array.
+
+The program executed successfully and the original array remained unchanged.

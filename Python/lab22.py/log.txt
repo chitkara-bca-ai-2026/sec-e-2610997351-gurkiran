@@ -1,0 +1,24 @@
+# Lab Reflection – Lab 22: Keyword Search Utility
+
+1. Approach:
+Used file handling to read the `report.txt` file. Created a function to search for a particular keyword in the document. Used `.lower()` to search without worrying about capital or small letters. Used `enumerate()` to display line numbers and `.count()` to count the matching words. Also used a while loop to display the menu again and again.
+
+2. Errors Faced:
+- Error 1: Search was not working properly for capital and small letters.  
+  Fix: Used `.lower()` to make the search case-insensitive.
+- Error 2: Line numbers were not displaying correctly.  
+  Fix: Used `enumerate()` to get the correct line numbers.
+- Error 3: Total keyword count was not coming correctly.  
+  Fix: Used `.count()` to count the matching keyword.
+
+3. Output: 
+Tested the program by searching for the keyword `AI`.
+
+Output printed:
+- Line 1: Annual Technology and AI Progress Report.
+- Line 3: AI algorithms improved diagnostic accuracy in healthcare operations.
+- Line 5: The company plans further investments in AI research and machine learning.
+
+Total Occurrences of AI = 3
+
+The program also displayed the complete document with line numbers and exited successfully.
