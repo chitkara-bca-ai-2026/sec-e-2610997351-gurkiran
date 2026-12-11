@@ -1,0 +1,303 @@
+/* General Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f7ff;
+    color: #333;
+}
+
+/* Navigation Bar */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #28204f;
+    color: white;
+    padding: 20px 40px;
+}
+
+header h2 {
+    color: #d6c9ff;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #d6c9ff;
+}
+
+/* Home Section */
+.home {
+    background: linear-gradient(135deg, #6c63ff, #a18aff);
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.home h1 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.home h2 {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.home p {
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background-color: white;
+    color: #6c63ff;
+    padding: 12px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background-color: #28204f;
+    color: white;
+}
+
+/* Common Section Styling */
+section {
+    padding: 60px 40px;
+}
+
+section h2 {
+    text-align: center;
+    font-size: 30px;
+    color: #28204f;
+    margin-bottom: 30px;
+}
+
+/* About Section */
+.about {
+    text-align: center;
+    background-color: white;
+}
+
+.about p {
+    max-width: 800px;
+    margin: auto;
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+/* Services Section */
+.services {
+    background-color: #f0edff;
+}
+
+.service-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.service-card {
+    flex: 1;
+    min-width: 220px;
+    background-color: white;
+    padding: 30px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 5px 15px #ccc;
+}
+
+.service-card h3 {
+    color: #6c63ff;
+    margin-bottom: 15px;
+}
+
+.service-card p {
+    line-height: 1.6;
+}
+
+/* My Work Section */
+.work {
+    background-color: white;
+}
+
+.project-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.project-card {
+    flex: 1;
+    min-width: 250px;
+    background-color: #f8f7ff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 5px 15px #ccc;
+}
+
+.project-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.project-card h3 {
+    color: #6c63ff;
+    margin: 15px;
+}
+
+.project-card p {
+    padding: 0 15px 20px;
+    line-height: 1.5;
+}
+
+/* Testimonials Section */
+.testimonials {
+    background-color: #f0edff;
+}
+
+.testimonial-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.testimonial-card {
+    flex: 1;
+    min-width: 250px;
+    max-width: 450px;
+    background-color: white;
+    padding: 25px;
+    border-left: 4px solid #6c63ff;
+    border-radius: 8px;
+    line-height: 1.7;
+}
+
+.testimonial-card h3 {
+    color: #6c63ff;
+    margin-top: 15px;
+}
+
+/* Contact Section */
+.contact {
+    text-align: center;
+    background-color: white;
+}
+
+.contact form {
+    max-width: 500px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact input,
+.contact textarea {
+    padding: 12px;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+    font-family: Arial;
+    font-size: 15px;
+}
+
+.contact button {
+    background-color: #6c63ff;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.contact button:hover {
+    background-color: #28204f;
+}
+
+/* Footer Section */
+footer {
+    background-color: #28204f;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+.social-links {
+    margin-top: 15px;
+}
+
+.social-links a {
+    color: #d6c9ff;
+    text-decoration: none;
+    margin: 10px;
+}
+
+.social-links a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .home h1 {
+        font-size: 30px;
+    }
+
+    section {
+        padding: 40px 20px;
+    }
+
+    .service-container,
+    .project-container,
+    .testimonial-container {
+        flex-direction: column;
+    }
+}

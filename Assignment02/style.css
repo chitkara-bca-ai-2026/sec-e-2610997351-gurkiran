@@ -1,0 +1,50 @@
+
+.profile {
+    border: 2px solid black;
+    margin: 20px;
+    padding: 25px;
+}
+
+h1 {
+    font-family: Arial;
+    font-size: 30px;
+    color: darkblue;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+
+.designation {
+    font-size: 20px;
+    font-style: italic;
+    letter-spacing: 2px;
+}
+
+
+.intro {
+    font-family: Georgia;
+    font-size: 16px;
+    line-height: 1.8;
+    text-align: justify;
+    margin-bottom: 25px;
+}
+
+
+a {
+    text-decoration: underline;
+}
+
+
+.details {
+    border: 1px dashed gray;
+    padding: 15px;
+    margin-top: 20px;
+}
+
+.department {
+    text-align: center;
+    text-transform: capitalize;
+    color: darkgreen;
+    margin-top: 25px;
+    padding: 10px;
+}
